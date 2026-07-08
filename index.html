@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Number Guessing Game</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎲 Number Guessing Game</h1>
+
+      <!-- SCREEN 1: Choose a difficulty level -->
+      <div id="difficultyScreen" class="screen active">
+        <h2>Select Difficulty Level</h2>
+        <p>Choose your challenge:</p>
+        <div class="difficulty-buttons">
+          <button class="difficulty-btn" onclick="startGame('easy')">
+            <span class="difficulty-name">Easy</span>
+            <span class="difficulty-range">1 - 50</span>
+          </button>
+          <button class="difficulty-btn" onclick="startGame('medium')">
+            <span class="difficulty-name">Medium</span>
+            <span class="difficulty-range">1 - 100</span>
+          </button>
+          <button class="difficulty-btn" onclick="startGame('hard')">
+            <span class="difficulty-name">Hard</span>
+            <span class="difficulty-range">1 - 200</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: The game screen where user guesses -->
+      <div id="gameScreen" class="screen">
+        <div class="game-info">
+          <div class="difficulty-badge" id="difficultyBadge"></div>
+          <div class="attempts" id="attempts">Attempts: 0</div>
+        </div>
+
+        <h2 id="gameTitle">I'm thinking of a number...</h2>
+
+        <div class="input-section">
+          <input
+            type="number"
+            id="guessInput"
+            placeholder="Enter your guess"
+            autofocus
+          />
+          <button onclick="makeGuess()" class="guess-btn">Guess</button>
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <div id="hintSection" class="hint-section hidden">
+          <p id="hint" class="hint"></p>
+        </div>
+
+        <div class="previous-guesses">
+          <h3>Previous Guesses:</h3>
+          <p id="guessesDisplay">None yet</p>
+        </div>
+
+        <button onclick="backToDifficulty()" class="back-btn">
+          Change Difficulty
+        </button>
+      </div>
+
+      <!-- SCREEN 3: Show when the player wins -->
+      <div id="winScreen" class="screen">
+        <div class="win-content">
+          <h2>🎉 You Won! 🎉</h2>
+          <p id="winMessage"></p>
+          <div class="stats">
+            <p><strong>Number:</strong> <span id="winNumber"></span></p>
+            <p><strong>Attempts:</strong> <span id="winAttempts"></span></p>
+            <p><strong>Difficulty:</strong> <span id="winDifficulty"></span></p>
+          </div>
+          <div class="win-buttons">
+            <button onclick="playAgain()" class="play-btn">Play Again</button>
+            <button onclick="backToDifficulty()" class="new-game-btn">
+              New Game
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,758 @@
+/* Remove all default spaces and margins */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Style the page background */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #4a90e2;
+  min-height: 100vh;
+  text-align: center;
+  padding: 15px;
+}
+
+/* The white box that holds the game */
+.container {
+  background-color: white;
+  max-width: 500px;
+  width: 100%;
+  padding: 30px;
+  margin: 0 auto;
+  border: 3px solid #333;
+  box-sizing: border-box;
+}
+
+/* The main title */
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 28px;
+  word-wrap: break-word;
+}
+
+/* Sub-headings */
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 22px;
+  word-wrap: break-word;
+}
+
+/* All screens are hidden by default */
+.screen {
+  display: none;
+}
+
+/* Show screen when it has the "active" class */
+.screen.active {
+  display: block;
+}
+
+/* Container for the three difficulty buttons */
+.difficulty-buttons {
+  margin-top: 30px;
+}
+
+/* Style each difficulty button */
+.difficulty-btn {
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  padding: 20px;
+  margin-bottom: 15px;
+  width: 100%;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Button hover effect */
+.difficulty-btn:hover {
+  background-color: #357abd;
+}
+
+/* Button pressed effect */
+.difficulty-btn:active {
+  background-color: #2a5a99;
+}
+
+/* The difficulty name text */
+.difficulty-name {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+/* The number range text */
+.difficulty-range {
+  display: block;
+  font-size: 14px;
+}
+
+/* Show difficulty and attempts at top */
+.game-info {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #ccc;
+}
+
+/* The difficulty badge */
+.difficulty-badge {
+  background-color: #4a90e2;
+  color: white;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  display: inline-block;
+  margin-right: 20px;
+}
+
+/* The attempts counter */
+.attempts {
+  color: #333;
+  font-weight: bold;
+  font-size: 16px;
+  display: inline-block;
+}
+
+/* The game title */
+#gameTitle {
+  color: #4a90e2;
+  font-size: 22px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* Container for input and button */
+.input-section {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* The input box for guessing */
+#guessInput {
+  flex: 1;
+  min-width: 150px;
+  padding: 12px;
+  border: 2px solid #ccc;
+  font-size: 16px;
+}
+
+/* Change input border when typing */
+#guessInput:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+/* The guess button */
+.guess-btn {
+  padding: 12px 20px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Button hover effect */
+.guess-btn:hover {
+  background-color: #357abd;
+}
+
+/* Feedback message after each guess */
+.feedback {
+  min-height: 50px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  border: 2px solid #ccc;
+}
+
+/* Feedback for correct answer */
+.feedback.correct {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+  border: 2px solid #81c784;
+}
+
+/* Feedback for incorrect answer */
+.feedback.incorrect {
+  background-color: #ffcdd2;
+  color: #c62828;
+  border: 2px solid #ef5350;
+}
+
+/* Empty feedback (hidden) */
+.feedback.empty {
+  background-color: transparent;
+  color: transparent;
+  border: none;
+}
+
+/* Container for hint */
+.hint-section {
+  margin-bottom: 20px;
+}
+
+/* Hide hint when it has "hidden" class */
+.hint-section.hidden {
+  display: none;
+}
+
+/* The hint text */
+.hint {
+  background-color: #fff9c4;
+  color: #f57f17;
+  padding: 12px;
+  border-left: 4px solid #fbc02d;
+  margin: 0;
+}
+
+/* Container for showing previous guesses */
+.previous-guesses {
+  background-color: #f5f5f5;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+}
+
+/* Heading for guesses */
+.previous-guesses h3 {
+  color: #333;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+/* List of guessed numbers */
+#guessesDisplay {
+  color: #666;
+  font-size: 14px;
+}
+
+/* Back button */
+.back-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #999;
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Back button hover */
+.back-btn:hover {
+  background-color: #777;
+}
+
+/* Container for win screen */
+.win-content {
+  text-align: center;
+}
+
+/* Win screen heading */
+.win-content h2 {
+  font-size: 28px;
+  color: #4a90e2;
+  margin-bottom: 15px;
+}
+
+/* Win message */
+#winMessage {
+  color: #333;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+/* Game statistics box */
+.stats {
+  background-color: #f0f4ff;
+  padding: 20px;
+  margin-bottom: 25px;
+  border: 2px solid #ddd;
+}
+
+/* Each stat line */
+.stats p {
+  color: #333;
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+/* Strong labels in stats */
+.stats strong {
+  color: #4a90e2;
+}
+
+/* Numbers in stats */
+.stats span {
+  color: #666;
+}
+
+/* Container for win buttons */
+.win-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+/* Play Again button */
+.play-btn {
+  flex: 1;
+  padding: 15px;
+  background-color: #4a90e2;
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Play Again button hover */
+.play-btn:hover {
+  background-color: #357abd;
+}
+
+/* New Game button */
+.new-game-btn {
+  flex: 1;
+  padding: 15px;
+  background-color: #ddd;
+  color: #333;
+  border: 2px solid #999;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* New Game button hover */
+.new-game-btn:hover {
+  background-color: #ccc;
+}
+
+/* For very small phones (320px and up) */
+@media (max-width: 380px) {
+  body {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 15px;
+    border: 2px solid #333;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .difficulty-btn {
+    padding: 15px;
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .difficulty-name {
+    font-size: 18px;
+    margin-bottom: 3px;
+  }
+
+  .difficulty-range {
+    font-size: 12px;
+  }
+
+  #guessInput {
+    min-width: 120px;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .guess-btn {
+    padding: 10px 15px;
+    font-size: 14px;
+  }
+
+  .difficulty-badge {
+    font-size: 12px;
+    padding: 6px 10px;
+    margin-right: 10px;
+  }
+
+  .attempts {
+    font-size: 14px;
+  }
+
+  .hint {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .previous-guesses {
+    padding: 12px;
+    margin-bottom: 15px;
+  }
+
+  .previous-guesses h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .back-btn {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .stats {
+    padding: 15px;
+  }
+
+  .stats p {
+    font-size: 14px;
+    margin: 8px 0;
+  }
+
+  .win-content h2 {
+    font-size: 24px;
+  }
+
+  #winMessage {
+    font-size: 16px;
+  }
+
+  .win-buttons {
+    gap: 10px;
+  }
+
+  .play-btn,
+  .new-game-btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+/* For small phones (380px to 480px) */
+@media (min-width: 380px) and (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  .difficulty-btn {
+    padding: 16px;
+    font-size: 17px;
+    margin-bottom: 12px;
+  }
+
+  .difficulty-name {
+    font-size: 19px;
+  }
+
+  #guessInput {
+    min-width: 130px;
+  }
+
+  .hint {
+    padding: 11px;
+    font-size: 15px;
+  }
+
+  .previous-guesses h3 {
+    font-size: 15px;
+  }
+
+  .back-btn {
+    padding: 11px;
+    font-size: 15px;
+  }
+
+  .stats p {
+    font-size: 15px;
+  }
+
+  .win-content h2 {
+    font-size: 25px;
+  }
+
+  #winMessage {
+    font-size: 17px;
+  }
+}
+
+/* For medium phones (480px to 600px) */
+@media (min-width: 480px) and (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+
+  .container {
+    padding: 25px;
+  }
+
+  h1 {
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  .difficulty-btn {
+    padding: 18px;
+  }
+
+  .difficulty-name {
+    font-size: 20px;
+  }
+
+  #guessInput {
+    min-width: 140px;
+  }
+
+  .back-btn {
+    padding: 12px;
+  }
+
+  .win-buttons {
+    flex-direction: column;
+  }
+
+  .play-btn,
+  .new-game-btn {
+    width: 100%;
+  }
+}
+
+/* For tablets and larger screens (600px and up) */
+@media (min-width: 600px) {
+  body {
+    padding: 20px;
+  }
+
+  .container {
+    padding: 35px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  .difficulty-btn {
+    padding: 20px;
+    font-size: 18px;
+  }
+
+  .difficulty-name {
+    font-size: 21px;
+  }
+
+  #guessInput {
+    min-width: 160px;
+  }
+
+  .win-buttons {
+    display: flex;
+    gap: 15px;
+  }
+
+  .play-btn,
+  .new-game-btn {
+    flex: 1;
+    width: auto;
+  }
+}
+
+/* For large tablets (768px and up) */
+@media (min-width: 768px) {
+  body {
+    padding: 25px;
+  }
+
+  .container {
+    max-width: 550px;
+    padding: 40px;
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 28px;
+  }
+
+  h2 {
+    font-size: 26px;
+    margin-bottom: 22px;
+  }
+
+  .difficulty-buttons {
+    margin-top: 35px;
+  }
+
+  .difficulty-btn {
+    padding: 22px;
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .difficulty-name {
+    font-size: 22px;
+  }
+
+  .difficulty-badge {
+    font-size: 15px;
+  }
+
+  .attempts {
+    font-size: 17px;
+  }
+
+  #gameTitle {
+    font-size: 24px;
+  }
+
+  #guessInput {
+    min-width: 180px;
+    padding: 13px;
+    font-size: 17px;
+  }
+
+  .guess-btn {
+    padding: 13px 24px;
+    font-size: 17px;
+  }
+
+  #guessesDisplay {
+    font-size: 15px;
+  }
+
+  .back-btn {
+    padding: 13px;
+    font-size: 17px;
+  }
+
+  .stats p {
+    font-size: 17px;
+  }
+
+  .win-content h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+  }
+
+  #winMessage {
+    font-size: 19px;
+    margin-bottom: 30px;
+  }
+
+  .play-btn,
+  .new-game-btn {
+    padding: 16px;
+    font-size: 17px;
+  }
+}
+
+/* For large desktops (1024px and up) */
+@media (min-width: 1024px) {
+  body {
+    padding: 30px;
+  }
+
+  .container {
+    max-width: 600px;
+    padding: 45px;
+  }
+
+  h1 {
+    font-size: 36px;
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  .difficulty-buttons {
+    margin-top: 40px;
+  }
+
+  .difficulty-btn {
+    padding: 25px;
+    font-size: 19px;
+    margin-bottom: 18px;
+  }
+
+  .difficulty-name {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .difficulty-range {
+    font-size: 16px;
+  }
+
+  #gameTitle {
+    font-size: 26px;
+    margin-bottom: 30px;
+  }
+
+  #guessInput {
+    min-width: 200px;
+    padding: 14px;
+    font-size: 18px;
+  }
+
+  .guess-btn {
+    padding: 14px 28px;
+    font-size: 18px;
+  }
+
+  .stats p {
+    font-size: 18px;
+  }
+
+  .win-content h2 {
+    font-size: 32px;
+  }
+
+  #winMessage {
+    font-size: 20px;
+  }
+
+  .play-btn,
+  .new-game-btn {
+    padding: 17px;
+    font-size: 18px;
+  }
+}
